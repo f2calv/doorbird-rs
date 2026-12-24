@@ -25,10 +25,15 @@ between sections:
 ip = "192.0.2.10"
 username = "example-user"
 password = "replace-at-runtime"
+device_certificate = "path/to/doorbird-device.pem"
 ```
 
-Do not commit real device addresses or credentials. The sample application currently performs a
-write request, so review `app/src/main.rs` and use a test device before running it.
+The client uses HTTPS on port 443, trusts only the configured PEM certificate, and keeps normal
+certificate and host-name validation enabled. The certificate must identify the configured host.
+Store the certificate and device-specific values in the gitignored `appsettings.local.toml`; do not
+commit real device addresses, credentials or certificates. The sample application performs a
+favourite write, so do not run it against a real device without explicit approval. Set `RUST_LOG` to
+configure logging; it defaults to `info` and invalid directives fail startup.
 
 ## Development
 
